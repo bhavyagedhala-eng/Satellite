@@ -8,12 +8,14 @@ import { ProblemSection } from './components/sections/ProblemSection';
 import { ComparisonSection } from './components/sections/ComparisonSection';
 import { HowItWorksSection } from './components/sections/HowItWorksSection';
 import { ImpactFooterSection } from './components/sections/ImpactFooterSection';
-import { GlassPanel } from './components/ui/GlassPanel';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EarthCanvas = lazy(() =>
   import('./components/three/EarthCanvas').then((m) => ({ default: m.EarthCanvas }))
+);
+const MissionConsole = lazy(() =>
+  import('./components/console/MissionConsole').then((m) => ({ default: m.MissionConsole }))
 );
 
 export default function App() {
@@ -51,7 +53,6 @@ export default function App() {
       onUpdate: (self) => {
         const p = self.progress;
         setScrollProgress(Math.min(p * 1.4, 1));
-        // Peak storm intensity as user enters Scene 2 Problem section
         const intensity = p < 0.15 ? 0.15 + p * 3.5 : p < 0.45 ? 0.78 : 0.25;
         setStormIntensity(intensity);
       },
@@ -99,20 +100,21 @@ export default function App() {
         </div>
         <ComparisonSection reducedMotion={reducedMotion} />
 
-        {/* Scene 4: Interactive Mission Console placeholder (built in Phase 6 & 7) */}
+        {/* Scene 4: Interactive Mission Console */}
         <section
           id="console"
           ref={consoleRef}
-          className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-12"
+          className="relative z-20 mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:px-10"
         >
-          <GlassPanel glow className="p-8 text-center">
-            <p className="font-mono text-xs tracking-[0.22em] text-[#2DD4BF] uppercase">
-              Scene 04 // Interactive Mission Console
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-white">
-              Meridian Orbital Operations Console Loading Next
-            </h2>
-          </GlassPanel>
+          <Suspense
+            fallback={
+              <div className="glass-panel rounded-2xl p-12 text-center font-mono text-xs text-slate-400">
+                Initializing 3D Fleet Operations Console...
+              </div>
+            }
+          >
+            <MissionConsole reducedMotion={reducedMotion} />
+          </Suspense>
         </section>
 
         <HowItWorksSection />
