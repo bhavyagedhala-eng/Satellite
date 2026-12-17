@@ -1,0 +1,2039 @@
+{
+  "operator": "Meridian Orbital",
+  "label": "SYNTHETIC SCENARIO — MERIDIAN ORBITAL",
+  "generated_at": "2026-12-17T00:00:00.000Z",
+  "seed": 20261217,
+  "bus_profiles": {
+    "BUS-A": {
+      "label": "Bus Family A — Optical EO",
+      "characteristics": "High-precision optical imaging payloads with dual star-trackers.",
+      "vulnerability_rule": "Experiences star-tracker dropouts at Kp >= 6 if left in MONITOR."
+    },
+    "BUS-B": {
+      "label": "Bus Family B — SAR & Relay",
+      "characteristics": "Rad-hardened radar/comms buses with high daily contract value.",
+      "vulnerability_rule": "Resilient up to Kp 7.5 when maneuvers are deferred (DEFER_MANEUVERS); needs SAFE_MODE at Kp >= 8."
+    },
+    "BUS-C": {
+      "label": "Bus Family C — VLEO & Pathfinder",
+      "characteristics": "Low-altitude aerodynamic/tech buses spanning 410–565 km shells.",
+      "vulnerability_rule": "Shells <= 435 km require RAISE_ALTITUDE at Kp >= 7 due to thermospheric drag; 565 km shell does not."
+    }
+  },
+  "satellites": [
+    {
+      "id": "MER-A01",
+      "name": "Meridian Iris-1",
+      "bus_family": "BUS-A",
+      "mission": "High-Res Optical EO",
+      "orbital_shell_km": 515,
+      "inclination_deg": 97.4,
+      "drag_margin_days": 42,
+      "science_value_per_hour": 18,
+      "fuel_budget_kg": 14.2,
+      "orbit_phase_rad": 0.2,
+      "notes": "Dual optical star-trackers; high imaging revenue loss during safe mode."
+    },
+    {
+      "id": "MER-A02",
+      "name": "Meridian Iris-2",
+      "bus_family": "BUS-A",
+      "mission": "Multispectral Coastal EO",
+      "orbital_shell_km": 520,
+      "inclination_deg": 97.4,
+      "drag_margin_days": 44,
+      "science_value_per_hour": 16,
+      "fuel_budget_kg": 13.8,
+      "orbit_phase_rad": 1.75,
+      "notes": "Shares Bus-A star-tracker baffle geometry with Iris-1."
+    },
+    {
+      "id": "MER-A03",
+      "name": "Meridian Helios-Opt",
+      "bus_family": "BUS-A",
+      "mission": "Thermal Infrared Mapping",
+      "orbital_shell_km": 485,
+      "inclination_deg": 97.2,
+      "drag_margin_days": 28,
+      "science_value_per_hour": 19,
+      "fuel_budget_kg": 11.4,
+      "orbit_phase_rad": 3.3,
+      "notes": "Cryocooler + Bus-A star-tracker; long recovery if attitude lock drops."
+    },
+    {
+      "id": "MER-A04",
+      "name": "Meridian Survey-4",
+      "bus_family": "BUS-A",
+      "mission": "Hyperspectral Agriculture",
+      "orbital_shell_km": 540,
+      "inclination_deg": 97.6,
+      "drag_margin_days": 55,
+      "science_value_per_hour": 15,
+      "fuel_budget_kg": 15,
+      "orbit_phase_rad": 4.85,
+      "notes": "Bus-A optical suite; sensitive to proton-induced star-tracker false stars."
+    },
+    {
+      "id": "MER-B01",
+      "name": "Meridian Echo-1",
+      "bus_family": "BUS-B",
+      "mission": "X-Band SAR Radar",
+      "orbital_shell_km": 560,
+      "inclination_deg": 53,
+      "drag_margin_days": 64,
+      "science_value_per_hour": 22,
+      "fuel_budget_kg": 18.5,
+      "orbit_phase_rad": 0.55,
+      "notes": "Rad-hardened attitude sensors; vulnerable only during active propulsion burns."
+    },
+    {
+      "id": "MER-B02",
+      "name": "Meridian Echo-2",
+      "bus_family": "BUS-B",
+      "mission": "All-Weather Maritime SAR",
+      "orbital_shell_km": 562,
+      "inclination_deg": 53,
+      "drag_margin_days": 66,
+      "science_value_per_hour": 21,
+      "fuel_budget_kg": 17.9,
+      "orbit_phase_rad": 2.1,
+      "notes": "High-value maritime pass contracts; unnecessary safe mode is costly."
+    },
+    {
+      "id": "MER-B03",
+      "name": "Meridian Relay-3",
+      "bus_family": "BUS-B",
+      "mission": "Ka-Band Inter-Sat Relay",
+      "orbital_shell_km": 615,
+      "inclination_deg": 53.2,
+      "drag_margin_days": 92,
+      "science_value_per_hour": 20,
+      "fuel_budget_kg": 21,
+      "orbit_phase_rad": 3.65,
+      "notes": "Bus-B avionics; stays stable up to Kp 7 when maneuvers are deferred."
+    },
+    {
+      "id": "MER-B04",
+      "name": "Meridian Relay-4",
+      "bus_family": "BUS-B",
+      "mission": "Polar Data Backhaul",
+      "orbital_shell_km": 620,
+      "inclination_deg": 86.4,
+      "drag_margin_days": 88,
+      "science_value_per_hour": 19,
+      "fuel_budget_kg": 19.6,
+      "orbit_phase_rad": 5.2,
+      "notes": "Polar Bus-B node; needs SAFE_MODE only at severe G4+ (Kp >= 8)."
+    },
+    {
+      "id": "MER-C01",
+      "name": "MeridianSkim-1",
+      "bus_family": "BUS-C",
+      "mission": "VLEO Sub-Meter Recon",
+      "orbital_shell_km": 410,
+      "inclination_deg": 45,
+      "drag_margin_days": 7,
+      "science_value_per_hour": 14,
+      "fuel_budget_kg": 9.8,
+      "orbit_phase_rad": 0.95,
+      "notes": "Very-low 410 km shell; thermospheric density spikes threaten rapid decay."
+    },
+    {
+      "id": "MER-C02",
+      "name": "MeridianSkim-2",
+      "bus_family": "BUS-C",
+      "mission": "VLEO Atmospheric Lidar",
+      "orbital_shell_km": 422,
+      "inclination_deg": 45,
+      "drag_margin_days": 9,
+      "science_value_per_hour": 13,
+      "fuel_budget_kg": 10.4,
+      "orbit_phase_rad": 2.5,
+      "notes": "Low drag margin at 422 km; benefits from early RAISE_ALTITUDE at Kp >= 7."
+    },
+    {
+      "id": "MER-C03",
+      "name": "MeridianSkim-3",
+      "bus_family": "BUS-C",
+      "mission": "VLEO RF Spectrum Monitor",
+      "orbital_shell_km": 432,
+      "inclination_deg": 45.2,
+      "drag_margin_days": 11,
+      "science_value_per_hour": 12,
+      "fuel_budget_kg": 10.9,
+      "orbit_phase_rad": 4.05,
+      "notes": "VLEO drag-sensitive shell; requires altitude protection during severe storms."
+    },
+    {
+      "id": "MER-C04",
+      "name": "Meridian Tech-4",
+      "bus_family": "BUS-C",
+      "mission": "High-Shell Bus-C Pathfinder",
+      "orbital_shell_km": 565,
+      "inclination_deg": 45.5,
+      "drag_margin_days": 70,
+      "science_value_per_hour": 11,
+      "fuel_budget_kg": 16.2,
+      "orbit_phase_rad": 5.55,
+      "notes": "Same Bus-C avionics as Skim-1..3, but at 565 km where drag risk is minimal."
+    }
+  ],
+  "storms": [
+    {
+      "id": "STORM-1",
+      "sequence": 1,
+      "name": "Storm 1 — Equinoctial G2 Shock",
+      "forecast_level": "G2",
+      "actual_level": "G2",
+      "kp_forecast": 6,
+      "kp_actual": 6,
+      "time_to_impact_hours": 4.5,
+      "forecast_source": "SWPC-SYNOPTIC-A",
+      "forecast_overcalled": false,
+      "solar_wind_kms": 610,
+      "bz_nt": -11,
+      "briefing": "Moderate CME flank arrival. Generic G2 threshold treats all LEO buses identically.",
+      "outcomes": {
+        "MER-A01": {
+          "spacecraft_id": "MER-A01",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 394,
+            "DEFER_MANEUVERS": 322,
+            "SAFE_MODE": 184,
+            "RAISE_ALTITUDE": 238
+          },
+          "outcome_summary": "MER-A01 (BUS-A, 515 km) required SAFE_MODE under G2 (Kp 6) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A02": {
+          "spacecraft_id": "MER-A02",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 366,
+            "DEFER_MANEUVERS": 302,
+            "SAFE_MODE": 164,
+            "RAISE_ALTITUDE": 230
+          },
+          "outcome_summary": "MER-A02 (BUS-A, 520 km) required SAFE_MODE under G2 (Kp 6) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A03": {
+          "spacecraft_id": "MER-A03",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 408,
+            "DEFER_MANEUVERS": 332,
+            "SAFE_MODE": 194,
+            "RAISE_ALTITUDE": 242
+          },
+          "outcome_summary": "MER-A03 (BUS-A, 485 km) required SAFE_MODE under G2 (Kp 6) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A04": {
+          "spacecraft_id": "MER-A04",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 352,
+            "DEFER_MANEUVERS": 292,
+            "SAFE_MODE": 154,
+            "RAISE_ALTITUDE": 226
+          },
+          "outcome_summary": "MER-A04 (BUS-A, 540 km) required SAFE_MODE under G2 (Kp 6) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-B01": {
+          "spacecraft_id": "MER-B01",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 60,
+            "SAFE_MODE": 269,
+            "RAISE_ALTITUDE": 159
+          },
+          "outcome_summary": "MER-B01 (BUS-B, 560 km) remained nominal under G2 (Kp 6); safing was unnecessary."
+        },
+        "MER-B02": {
+          "spacecraft_id": "MER-B02",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 59,
+            "SAFE_MODE": 259,
+            "RAISE_ALTITUDE": 155
+          },
+          "outcome_summary": "MER-B02 (BUS-B, 562 km) remained nominal under G2 (Kp 6); safing was unnecessary."
+        },
+        "MER-B03": {
+          "spacecraft_id": "MER-B03",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 57,
+            "SAFE_MODE": 249,
+            "RAISE_ALTITUDE": 151
+          },
+          "outcome_summary": "MER-B03 (BUS-B, 615 km) remained nominal under G2 (Kp 6); safing was unnecessary."
+        },
+        "MER-B04": {
+          "spacecraft_id": "MER-B04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 56,
+            "SAFE_MODE": 239,
+            "RAISE_ALTITUDE": 147
+          },
+          "outcome_summary": "MER-B04 (BUS-B, 620 km) remained nominal under G2 (Kp 6); safing was unnecessary."
+        },
+        "MER-C01": {
+          "spacecraft_id": "MER-C01",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Elevated atmospheric drag perturbed attitude control at 410 km (5h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 5,
+          "science_loss_hours_by_action": {
+            "MONITOR": 5,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 117,
+            "DEFER_MANEUVERS": 23,
+            "SAFE_MODE": 189,
+            "RAISE_ALTITUDE": 107
+          },
+          "outcome_summary": "MER-C01 (BUS-C, 410 km) needed DEFER_MANEUVERS under G2 (Kp 6) to preserve payload uptime without full safe mode."
+        },
+        "MER-C02": {
+          "spacecraft_id": "MER-C02",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Elevated atmospheric drag perturbed attitude control at 422 km (5h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 5,
+          "science_loss_hours_by_action": {
+            "MONITOR": 5,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 112,
+            "DEFER_MANEUVERS": 22,
+            "SAFE_MODE": 179,
+            "RAISE_ALTITUDE": 103
+          },
+          "outcome_summary": "MER-C02 (BUS-C, 422 km) needed DEFER_MANEUVERS under G2 (Kp 6) to preserve payload uptime without full safe mode."
+        },
+        "MER-C03": {
+          "spacecraft_id": "MER-C03",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Elevated atmospheric drag perturbed attitude control at 432 km (5h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 5,
+          "science_loss_hours_by_action": {
+            "MONITOR": 5,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 107,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 169,
+            "RAISE_ALTITUDE": 99
+          },
+          "outcome_summary": "MER-C03 (BUS-C, 432 km) needed DEFER_MANEUVERS under G2 (Kp 6) to preserve payload uptime without full safe mode."
+        },
+        "MER-C04": {
+          "spacecraft_id": "MER-C04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 44,
+            "SAFE_MODE": 159,
+            "RAISE_ALTITUDE": 115
+          },
+          "outcome_summary": "MER-C04 (BUS-C, 565 km) remained nominal under G2 (Kp 6); safing was unnecessary."
+        }
+      }
+    },
+    {
+      "id": "STORM-2",
+      "sequence": 2,
+      "name": "Storm 2 — Helios G3 Advisory (Over-Called)",
+      "forecast_level": "G3",
+      "actual_level": "G2",
+      "kp_forecast": 7,
+      "kp_actual": 5,
+      "time_to_impact_hours": 3,
+      "forecast_source": "HELIOS-ENSEMBLE-B",
+      "forecast_overcalled": true,
+      "solar_wind_kms": 540,
+      "bz_nt": -7,
+      "briefing": "HELIOS-ENSEMBLE-B issued a G3 alert (Kp 7), though solar-wind Bz turned northward before shock arrival.",
+      "outcomes": {
+        "MER-A01": {
+          "spacecraft_id": "MER-A01",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 54,
+            "SAFE_MODE": 229,
+            "RAISE_ALTITUDE": 143
+          },
+          "outcome_summary": "MER-A01 (BUS-A, 515 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-A02": {
+          "spacecraft_id": "MER-A02",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 51,
+            "SAFE_MODE": 209,
+            "RAISE_ALTITUDE": 135
+          },
+          "outcome_summary": "MER-A02 (BUS-A, 520 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-A03": {
+          "spacecraft_id": "MER-A03",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 56,
+            "SAFE_MODE": 239,
+            "RAISE_ALTITUDE": 147
+          },
+          "outcome_summary": "MER-A03 (BUS-A, 485 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-A04": {
+          "spacecraft_id": "MER-A04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 50,
+            "SAFE_MODE": 199,
+            "RAISE_ALTITUDE": 131
+          },
+          "outcome_summary": "MER-A04 (BUS-A, 540 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-B01": {
+          "spacecraft_id": "MER-B01",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 60,
+            "SAFE_MODE": 269,
+            "RAISE_ALTITUDE": 159
+          },
+          "outcome_summary": "MER-B01 (BUS-B, 560 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-B02": {
+          "spacecraft_id": "MER-B02",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 59,
+            "SAFE_MODE": 259,
+            "RAISE_ALTITUDE": 155
+          },
+          "outcome_summary": "MER-B02 (BUS-B, 562 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-B03": {
+          "spacecraft_id": "MER-B03",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 57,
+            "SAFE_MODE": 249,
+            "RAISE_ALTITUDE": 151
+          },
+          "outcome_summary": "MER-B03 (BUS-B, 615 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-B04": {
+          "spacecraft_id": "MER-B04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 56,
+            "SAFE_MODE": 239,
+            "RAISE_ALTITUDE": 147
+          },
+          "outcome_summary": "MER-B04 (BUS-B, 620 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-C01": {
+          "spacecraft_id": "MER-C01",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 48,
+            "SAFE_MODE": 189,
+            "RAISE_ALTITUDE": 127
+          },
+          "outcome_summary": "MER-C01 (BUS-C, 410 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-C02": {
+          "spacecraft_id": "MER-C02",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 47,
+            "SAFE_MODE": 179,
+            "RAISE_ALTITUDE": 123
+          },
+          "outcome_summary": "MER-C02 (BUS-C, 422 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-C03": {
+          "spacecraft_id": "MER-C03",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 45,
+            "SAFE_MODE": 169,
+            "RAISE_ALTITUDE": 119
+          },
+          "outcome_summary": "MER-C03 (BUS-C, 432 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        },
+        "MER-C04": {
+          "spacecraft_id": "MER-C04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 44,
+            "SAFE_MODE": 159,
+            "RAISE_ALTITUDE": 115
+          },
+          "outcome_summary": "MER-C04 (BUS-C, 565 km) remained nominal under G2 (Kp 5); safing was unnecessary."
+        }
+      }
+    },
+    {
+      "id": "STORM-3",
+      "sequence": 3,
+      "name": "Storm 3 — High-Speed Stream G3",
+      "forecast_level": "G3",
+      "actual_level": "G3",
+      "kp_forecast": 7,
+      "kp_actual": 7,
+      "time_to_impact_hours": 2.2,
+      "forecast_source": "SWPC-SYNOPTIC-A",
+      "forecast_overcalled": false,
+      "solar_wind_kms": 740,
+      "bz_nt": -15,
+      "briefing": "Sustained G3 coronal-hole stream with strong southward Bz; thermospheric heating rises sharply below 435 km.",
+      "outcomes": {
+        "MER-A01": {
+          "spacecraft_id": "MER-A01",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 394,
+            "DEFER_MANEUVERS": 322,
+            "SAFE_MODE": 184,
+            "RAISE_ALTITUDE": 238
+          },
+          "outcome_summary": "MER-A01 (BUS-A, 515 km) required SAFE_MODE under G3 (Kp 7) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A02": {
+          "spacecraft_id": "MER-A02",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 366,
+            "DEFER_MANEUVERS": 302,
+            "SAFE_MODE": 164,
+            "RAISE_ALTITUDE": 230
+          },
+          "outcome_summary": "MER-A02 (BUS-A, 520 km) required SAFE_MODE under G3 (Kp 7) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A03": {
+          "spacecraft_id": "MER-A03",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 408,
+            "DEFER_MANEUVERS": 332,
+            "SAFE_MODE": 194,
+            "RAISE_ALTITUDE": 242
+          },
+          "outcome_summary": "MER-A03 (BUS-A, 485 km) required SAFE_MODE under G3 (Kp 7) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-A04": {
+          "spacecraft_id": "MER-A04",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Star-tracker single-event upsets caused attitude lock dropout (14h recovery)",
+          "anomaly_severity": "MODERATE",
+          "recovery_hours_if_unmitigated": 14,
+          "science_loss_hours_by_action": {
+            "MONITOR": 14,
+            "DEFER_MANEUVERS": 10,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 352,
+            "DEFER_MANEUVERS": 292,
+            "SAFE_MODE": 154,
+            "RAISE_ALTITUDE": 226
+          },
+          "outcome_summary": "MER-A04 (BUS-A, 540 km) required SAFE_MODE under G3 (Kp 7) to avoid Star-tracker single-event upsets caused attitude lock dropout (14h recovery)."
+        },
+        "MER-B01": {
+          "spacecraft_id": "MER-B01",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 179,
+            "DEFER_MANEUVERS": 35,
+            "SAFE_MODE": 249,
+            "RAISE_ALTITUDE": 159
+          },
+          "outcome_summary": "MER-B01 (BUS-B, 560 km) needed DEFER_MANEUVERS under G3 (Kp 7) to preserve payload uptime without full safe mode."
+        },
+        "MER-B02": {
+          "spacecraft_id": "MER-B02",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 173,
+            "DEFER_MANEUVERS": 34,
+            "SAFE_MODE": 239,
+            "RAISE_ALTITUDE": 155
+          },
+          "outcome_summary": "MER-B02 (BUS-B, 562 km) needed DEFER_MANEUVERS under G3 (Kp 7) to preserve payload uptime without full safe mode."
+        },
+        "MER-B03": {
+          "spacecraft_id": "MER-B03",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 167,
+            "DEFER_MANEUVERS": 32,
+            "SAFE_MODE": 229,
+            "RAISE_ALTITUDE": 151
+          },
+          "outcome_summary": "MER-B03 (BUS-B, 615 km) needed DEFER_MANEUVERS under G3 (Kp 7) to preserve payload uptime without full safe mode."
+        },
+        "MER-B04": {
+          "spacecraft_id": "MER-B04",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 161,
+            "DEFER_MANEUVERS": 31,
+            "SAFE_MODE": 219,
+            "RAISE_ALTITUDE": 147
+          },
+          "outcome_summary": "MER-B04 (BUS-B, 620 km) needed DEFER_MANEUVERS under G3 (Kp 7) to preserve payload uptime without full safe mode."
+        },
+        "MER-C01": {
+          "spacecraft_id": "MER-C01",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 410 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 592,
+            "DEFER_MANEUVERS": 484,
+            "SAFE_MODE": 444,
+            "RAISE_ALTITUDE": 82
+          },
+          "outcome_summary": "MER-C01 (BUS-C, 410 km) required RAISE_ALTITUDE under G3 (Kp 7) to counter thermospheric drag."
+        },
+        "MER-C02": {
+          "spacecraft_id": "MER-C02",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 422 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 572,
+            "DEFER_MANEUVERS": 470,
+            "SAFE_MODE": 434,
+            "RAISE_ALTITUDE": 78
+          },
+          "outcome_summary": "MER-C02 (BUS-C, 422 km) required RAISE_ALTITUDE under G3 (Kp 7) to counter thermospheric drag."
+        },
+        "MER-C03": {
+          "spacecraft_id": "MER-C03",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 432 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 552,
+            "DEFER_MANEUVERS": 456,
+            "SAFE_MODE": 424,
+            "RAISE_ALTITUDE": 74
+          },
+          "outcome_summary": "MER-C03 (BUS-C, 432 km) required RAISE_ALTITUDE under G3 (Kp 7) to counter thermospheric drag."
+        },
+        "MER-C04": {
+          "spacecraft_id": "MER-C04",
+          "optimal_action": "MONITOR",
+          "acceptable_actions": [
+            "MONITOR",
+            "DEFER_MANEUVERS"
+          ],
+          "anomaly_if_monitor": null,
+          "anomaly_severity": "NONE",
+          "recovery_hours_if_unmitigated": 0,
+          "science_loss_hours_by_action": {
+            "MONITOR": 0,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 2,
+            "DEFER_MANEUVERS": 44,
+            "SAFE_MODE": 159,
+            "RAISE_ALTITUDE": 115
+          },
+          "outcome_summary": "MER-C04 (BUS-C, 565 km) remained nominal under G3 (Kp 7); safing was unnecessary."
+        }
+      }
+    },
+    {
+      "id": "STORM-4",
+      "sequence": 4,
+      "name": "Storm 4 — 03:14 UTC G4 Upgrade",
+      "forecast_level": "G4",
+      "actual_level": "G4",
+      "kp_forecast": 8,
+      "kp_actual": 8,
+      "time_to_impact_hours": 1.4,
+      "forecast_source": "MAGNETO-RAPID-C",
+      "forecast_overcalled": false,
+      "solar_wind_kms": 920,
+      "bz_nt": -24,
+      "briefing": "Operator at 3 a.m.: rapid G4 upgrade ahead of fast halo CME impact. Only 84 minutes to posture the 12-satellite fleet.",
+      "outcomes": {
+        "MER-A01": {
+          "spacecraft_id": "MER-A01",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 674,
+            "DEFER_MANEUVERS": 602,
+            "SAFE_MODE": 184,
+            "RAISE_ALTITUDE": 338
+          },
+          "outcome_summary": "MER-A01 (BUS-A, 515 km) required SAFE_MODE under G4 (Kp 8) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A02": {
+          "spacecraft_id": "MER-A02",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 626,
+            "DEFER_MANEUVERS": 562,
+            "SAFE_MODE": 164,
+            "RAISE_ALTITUDE": 330
+          },
+          "outcome_summary": "MER-A02 (BUS-A, 520 km) required SAFE_MODE under G4 (Kp 8) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A03": {
+          "spacecraft_id": "MER-A03",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 698,
+            "DEFER_MANEUVERS": 622,
+            "SAFE_MODE": 194,
+            "RAISE_ALTITUDE": 342
+          },
+          "outcome_summary": "MER-A03 (BUS-A, 485 km) required SAFE_MODE under G4 (Kp 8) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A04": {
+          "spacecraft_id": "MER-A04",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 602,
+            "DEFER_MANEUVERS": 542,
+            "SAFE_MODE": 154,
+            "RAISE_ALTITUDE": 326
+          },
+          "outcome_summary": "MER-A04 (BUS-A, 540 km) required SAFE_MODE under G4 (Kp 8) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-B01": {
+          "spacecraft_id": "MER-B01",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 18,
+          "science_loss_hours_by_action": {
+            "MONITOR": 18,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 638,
+            "DEFER_MANEUVERS": 550,
+            "SAFE_MODE": 224,
+            "RAISE_ALTITUDE": 354
+          },
+          "outcome_summary": "MER-B01 (BUS-B, 560 km) required SAFE_MODE under G4 (Kp 8) to avoid G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)."
+        },
+        "MER-B02": {
+          "spacecraft_id": "MER-B02",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 18,
+          "science_loss_hours_by_action": {
+            "MONITOR": 18,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 620,
+            "DEFER_MANEUVERS": 536,
+            "SAFE_MODE": 214,
+            "RAISE_ALTITUDE": 350
+          },
+          "outcome_summary": "MER-B02 (BUS-B, 562 km) required SAFE_MODE under G4 (Kp 8) to avoid G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)."
+        },
+        "MER-B03": {
+          "spacecraft_id": "MER-B03",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 18,
+          "science_loss_hours_by_action": {
+            "MONITOR": 18,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 602,
+            "DEFER_MANEUVERS": 522,
+            "SAFE_MODE": 204,
+            "RAISE_ALTITUDE": 346
+          },
+          "outcome_summary": "MER-B03 (BUS-B, 615 km) required SAFE_MODE under G4 (Kp 8) to avoid G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)."
+        },
+        "MER-B04": {
+          "spacecraft_id": "MER-B04",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 18,
+          "science_loss_hours_by_action": {
+            "MONITOR": 18,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 584,
+            "DEFER_MANEUVERS": 508,
+            "SAFE_MODE": 194,
+            "RAISE_ALTITUDE": 342
+          },
+          "outcome_summary": "MER-B04 (BUS-B, 620 km) required SAFE_MODE under G4 (Kp 8) to avoid G4/G5 charging spike tripped S-band PA & halted active burn (18h recovery)."
+        },
+        "MER-C01": {
+          "spacecraft_id": "MER-C01",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 410 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 592,
+            "DEFER_MANEUVERS": 484,
+            "SAFE_MODE": 444,
+            "RAISE_ALTITUDE": 82
+          },
+          "outcome_summary": "MER-C01 (BUS-C, 410 km) required RAISE_ALTITUDE under G4 (Kp 8) to counter thermospheric drag."
+        },
+        "MER-C02": {
+          "spacecraft_id": "MER-C02",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 422 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 572,
+            "DEFER_MANEUVERS": 470,
+            "SAFE_MODE": 434,
+            "RAISE_ALTITUDE": 78
+          },
+          "outcome_summary": "MER-C02 (BUS-C, 422 km) required RAISE_ALTITUDE under G4 (Kp 8) to counter thermospheric drag."
+        },
+        "MER-C03": {
+          "spacecraft_id": "MER-C03",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 432 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 552,
+            "DEFER_MANEUVERS": 456,
+            "SAFE_MODE": 424,
+            "RAISE_ALTITUDE": 74
+          },
+          "outcome_summary": "MER-C03 (BUS-C, 432 km) required RAISE_ALTITUDE under G4 (Kp 8) to counter thermospheric drag."
+        },
+        "MER-C04": {
+          "spacecraft_id": "MER-C04",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Planned calibration slew drifted off-target during Kp >= 7.5 disturbance (4h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 4,
+          "science_loss_hours_by_action": {
+            "MONITOR": 4,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 91,
+            "DEFER_MANEUVERS": 19,
+            "SAFE_MODE": 139,
+            "RAISE_ALTITUDE": 115
+          },
+          "outcome_summary": "MER-C04 (BUS-C, 565 km) needed DEFER_MANEUVERS under G4 (Kp 8) to preserve payload uptime without full safe mode."
+        }
+      }
+    },
+    {
+      "id": "STORM-5",
+      "sequence": 5,
+      "name": "Storm 5 — G4/G5-Class Super-Alert",
+      "forecast_level": "G4/G5-class",
+      "actual_level": "G4",
+      "kp_forecast": 8.5,
+      "kp_actual": 7.5,
+      "time_to_impact_hours": 1.8,
+      "forecast_source": "HELIOS-ENSEMBLE-B",
+      "forecast_overcalled": true,
+      "solar_wind_kms": 860,
+      "bz_nt": -19,
+      "briefing": "HELIOS-ENSEMBLE-B forecasts G4/G5-class Kp 8.5. Past history warns Helios can over-call by ~1 Kp unit, yet Kp 7.5 still exceeds Bus-A and VLEO Bus-C thresholds.",
+      "outcomes": {
+        "MER-A01": {
+          "spacecraft_id": "MER-A01",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 674,
+            "DEFER_MANEUVERS": 602,
+            "SAFE_MODE": 184,
+            "RAISE_ALTITUDE": 338
+          },
+          "outcome_summary": "MER-A01 (BUS-A, 515 km) required SAFE_MODE under G4 (Kp 7.5) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A02": {
+          "spacecraft_id": "MER-A02",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 626,
+            "DEFER_MANEUVERS": 562,
+            "SAFE_MODE": 164,
+            "RAISE_ALTITUDE": 330
+          },
+          "outcome_summary": "MER-A02 (BUS-A, 520 km) required SAFE_MODE under G4 (Kp 7.5) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A03": {
+          "spacecraft_id": "MER-A03",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 698,
+            "DEFER_MANEUVERS": 622,
+            "SAFE_MODE": 194,
+            "RAISE_ALTITUDE": 342
+          },
+          "outcome_summary": "MER-A03 (BUS-A, 485 km) required SAFE_MODE under G4 (Kp 7.5) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-A04": {
+          "spacecraft_id": "MER-A04",
+          "optimal_action": "SAFE_MODE",
+          "acceptable_actions": [
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 24,
+          "science_loss_hours_by_action": {
+            "MONITOR": 24,
+            "DEFER_MANEUVERS": 20,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 602,
+            "DEFER_MANEUVERS": 542,
+            "SAFE_MODE": 154,
+            "RAISE_ALTITUDE": 326
+          },
+          "outcome_summary": "MER-A04 (BUS-A, 540 km) required SAFE_MODE under G4 (Kp 7.5) to avoid Severe star-tracker saturation and reaction-wheel desaturation fault (24h recovery)."
+        },
+        "MER-B01": {
+          "spacecraft_id": "MER-B01",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 179,
+            "DEFER_MANEUVERS": 35,
+            "SAFE_MODE": 249,
+            "RAISE_ALTITUDE": 159
+          },
+          "outcome_summary": "MER-B01 (BUS-B, 560 km) needed DEFER_MANEUVERS under G4 (Kp 7.5) to preserve payload uptime without full safe mode."
+        },
+        "MER-B02": {
+          "spacecraft_id": "MER-B02",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 173,
+            "DEFER_MANEUVERS": 34,
+            "SAFE_MODE": 239,
+            "RAISE_ALTITUDE": 155
+          },
+          "outcome_summary": "MER-B02 (BUS-B, 562 km) needed DEFER_MANEUVERS under G4 (Kp 7.5) to preserve payload uptime without full safe mode."
+        },
+        "MER-B03": {
+          "spacecraft_id": "MER-B03",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 167,
+            "DEFER_MANEUVERS": 32,
+            "SAFE_MODE": 229,
+            "RAISE_ALTITUDE": 151
+          },
+          "outcome_summary": "MER-B03 (BUS-B, 615 km) needed DEFER_MANEUVERS under G4 (Kp 7.5) to preserve payload uptime without full safe mode."
+        },
+        "MER-B04": {
+          "spacecraft_id": "MER-B04",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Scheduled station-keeping burn aborted mid-thrust under geomagnetic disturbance (6h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 6,
+          "science_loss_hours_by_action": {
+            "MONITOR": 6,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 161,
+            "DEFER_MANEUVERS": 31,
+            "SAFE_MODE": 219,
+            "RAISE_ALTITUDE": 147
+          },
+          "outcome_summary": "MER-B04 (BUS-B, 620 km) needed DEFER_MANEUVERS under G4 (Kp 7.5) to preserve payload uptime without full safe mode."
+        },
+        "MER-C01": {
+          "spacecraft_id": "MER-C01",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 410 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 592,
+            "DEFER_MANEUVERS": 484,
+            "SAFE_MODE": 444,
+            "RAISE_ALTITUDE": 82
+          },
+          "outcome_summary": "MER-C01 (BUS-C, 410 km) required RAISE_ALTITUDE under G4 (Kp 7.5) to counter thermospheric drag."
+        },
+        "MER-C02": {
+          "spacecraft_id": "MER-C02",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 422 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 572,
+            "DEFER_MANEUVERS": 470,
+            "SAFE_MODE": 434,
+            "RAISE_ALTITUDE": 78
+          },
+          "outcome_summary": "MER-C02 (BUS-C, 422 km) required RAISE_ALTITUDE under G4 (Kp 7.5) to counter thermospheric drag."
+        },
+        "MER-C03": {
+          "spacecraft_id": "MER-C03",
+          "optimal_action": "RAISE_ALTITUDE",
+          "acceptable_actions": [
+            "RAISE_ALTITUDE"
+          ],
+          "anomaly_if_monitor": "Thermospheric density surge at 432 km caused 3.8 km orbital decay and drag-recovery outage (20h recovery)",
+          "anomaly_severity": "SEVERE",
+          "recovery_hours_if_unmitigated": 20,
+          "science_loss_hours_by_action": {
+            "MONITOR": 20,
+            "DEFER_MANEUVERS": 14,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 1.8,
+            "DEFER_MANEUVERS": 1.2,
+            "SAFE_MODE": 1.6,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 552,
+            "DEFER_MANEUVERS": 456,
+            "SAFE_MODE": 424,
+            "RAISE_ALTITUDE": 74
+          },
+          "outcome_summary": "MER-C03 (BUS-C, 432 km) required RAISE_ALTITUDE under G4 (Kp 7.5) to counter thermospheric drag."
+        },
+        "MER-C04": {
+          "spacecraft_id": "MER-C04",
+          "optimal_action": "DEFER_MANEUVERS",
+          "acceptable_actions": [
+            "DEFER_MANEUVERS",
+            "SAFE_MODE"
+          ],
+          "anomaly_if_monitor": "Planned calibration slew drifted off-target during Kp >= 7.5 disturbance (4h recovery)",
+          "anomaly_severity": "MINOR",
+          "recovery_hours_if_unmitigated": 4,
+          "science_loss_hours_by_action": {
+            "MONITOR": 4,
+            "DEFER_MANEUVERS": 1.5,
+            "SAFE_MODE": 10,
+            "RAISE_ALTITUDE": 4
+          },
+          "fuel_impact_kg_by_action": {
+            "MONITOR": 0.05,
+            "DEFER_MANEUVERS": 0.05,
+            "SAFE_MODE": 0.1,
+            "RAISE_ALTITUDE": 0.65
+          },
+          "cost_units_by_action": {
+            "MONITOR": 91,
+            "DEFER_MANEUVERS": 19,
+            "SAFE_MODE": 139,
+            "RAISE_ALTITUDE": 115
+          },
+          "outcome_summary": "MER-C04 (BUS-C, 565 km) needed DEFER_MANEUVERS under G4 (Kp 7.5) to preserve payload uptime without full safe mode."
+        }
+      }
+    }
+  ]
+}
